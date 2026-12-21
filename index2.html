@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#575858">
+<meta name="apple-mobile-web-app-title" content="Consulta Paito">
+<title>Consulta Paito</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#575858;color:#e3e1dd;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center}
+  p{margin:0}
+  a{color:#f05d23;font-weight:600}
+  .botao{display:inline-block;padding:12px 20px;border:2px solid #f05d23;border-radius:10px;text-decoration:none}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="setup" hidden>
+  <p><strong>Criar o atalho na Tela de Início</strong></p>
+  <p>Toque em Compartilhar e depois em Adicionar à Tela de Início.<br>
+     Desligue a opção "Abrir como app web".</p>
+  <p><a id="abrir" class="botao" href="#">Abrir o painel agora</a></p>
+</div>
+<div id="indo" hidden>
+  <p>Abrindo o painel...</p>
+  <p><a id="link" href="#">Se não abrir sozinho, toque aqui</a></p>
+</div>
+<script>
+  // Endereço do painel (Apps Script).
+  var DESTINO = 'https://script.google.com/a/macros/paitomotors.com.br/s/AKfycbyfPN8PR4ga2gygQW5gtk546DfEJZ_qfMQ7yB6nY4aI4fqoCE7u6Em1l0VgphpcarvB/exec';
+  document.getElementById('abrir').href = DESTINO;
+  document.getElementById('link').href = DESTINO;
+  if (/[?&]go(=|&|$)/.test(location.search)) {
+    // Abertura pelo atalho: vai direto para o painel.
+    document.getElementById('indo').hidden = false;
+    window.location.replace(DESTINO);
+  } else {
+    // Abertura normal: não redireciona, para dar tempo de criar o atalho.
+    // O endereço da página passa a ter ?go=1, que é o que o iPhone grava no atalho.
+    document.getElementById('setup').hidden = false;
+    try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+  }
+</script>
+<noscript><p><a href="https://script.google.com/a/macros/paitomotors.com.br/s/AKfycbyfPN8PR4ga2gygQW5gtk546DfEJZ_qfMQ7yB6nY4aI4fqoCE7u6Em1l0VgphpcarvB/exec">Abrir o painel</a></p></noscript>
+</body>
+</html>
