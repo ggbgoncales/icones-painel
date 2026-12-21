@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#575858">
+<meta name="apple-mobile-web-app-title" content="Consulta Paito">
+<title>Consulta Paito</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#575858;color:#e3e1dd;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center}
+  p{margin:0}
+  a{color:#f05d23;font-weight:600}
+</style>
+</head>
+<body>
+<p>Abrindo o painel...</p>
+<p><a id="link" href="#">Se não abrir sozinho, toque aqui</a></p>
+<script>
+  // Endereço do painel (Apps Script).
+  var DESTINO = 'https://script.google.com/a/macros/paitomotors.com.br/s/AKfycbyfPN8PR4ga2gygQW5gtk546DfEJZ_qfMQ7yB6nY4aI4fqoCE7u6Em1l0VgphpcarvB/exec';
+  document.getElementById('link').href = DESTINO;
+  if (/^https:\/\/script\.google\.com\//.test(DESTINO)) {
+    window.location.replace(DESTINO);
+  }
+</script>
+<noscript><p><a href="https://script.google.com/a/macros/paitomotors.com.br/s/AKfycbyfPN8PR4ga2gygQW5gtk546DfEJZ_qfMQ7yB6nY4aI4fqoCE7u6Em1l0VgphpcarvB/exec">Abrir o painel</a></p></noscript>
+</body>
+</html>
